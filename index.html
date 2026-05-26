@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Contratos Inteligente</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Ícones Lucide para um visual moderno -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans antialiased">
+
+    <!-- Navbar Corporativa -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-blue-600 text-white p-2 rounded-lg shadow-sm">
+                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xl font-bold text-slate-900 tracking-tight">Lex<span class="text-blue-600">AI</span></span>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">
+                <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                API Conectada
+            </div>
+        </div>
+    </header>
+
+    <!-- Container Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Coluna Esquerda: Formulário de Entrada -->
+            <section class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div class="mb-6">
+                    <h2 class="text-lg font-semibold text-slate-900">Especificações do Documento</h2>
+                    <p class="text-sm text-slate-500">Preencha os dados abaixo para estruturar a minuta jurídica.</p>
+                </div>
+
+                <form id="contractForm" class="space-y-4">
+                    <!-- Tipo de Contrato -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Tipo de Contrato</label>
+                    <select id="tipo_contrato" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all">
+                        <optgroup label="Gerais">
+                            <option value="Prestação de Serviços Geral">Prestação de Serviços Geral</option>
+                            <option value="Acordo de Confidencialidade (NDA)">Acordo de Confidencialidade (NDA)</option>
+                            <option value="Contrato de Parceria Comercial">Contrato de Parceria Comercial</option>
+                        </optgroup>
+                        <optgroup label="Marketing & Conteúdo">
+                            <option value="Gestão de Tráfego Pago">Gestão de Tráfego Pago</option>
+                            <option value="Criação de Conteúdo (Influenciador/UGC)">Criação de Conteúdo (Influenciador/UGC)</option>
+                            <option value="Cessão de Direitos Autorais (Design/Foto/Vídeo)">Cessão de Direitos Autorais (Design/Foto)</option>
+                        </optgroup>
+                        <optgroup label="Tecnologia & Negócios">
+                            <option value="Desenvolvimento de Software e Sites">Desenvolvimento de Software e Sites</option>
+                            <option value="Prestação de Consultoria ou Mentoria">Prestação de Consultoria ou Mentoria</option>
+                            <option value="Locação Comercial">Locação Comercial</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                    <hr class="border-slate-100 my-2">
+
+                    <!-- Dados do Contratante -->
+                    <div class="space-y-3">
+                        <span class="block text-xs font-bold text-blue-600 uppercase tracking-wider">1. O Contratante (Quem contrata)</span>
+                        <div>
+                            <input type="text" id="contratante_nome" placeholder="Razão Social ou Nome Completo" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 transition-all">
+                        </div>
+                        <div>
+                            <input type="text" id="contratante_documento" placeholder="Apenas números do CPF ou CNPJ" required maxlength="14" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 transition-all">
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-100 my-2">
+
+                    <!-- Dados do Contratado -->
+                    <div class="space-y-3">
+                        <span class="block text-xs font-bold text-blue-600 uppercase tracking-wider">2. O Contratado (Prestador/Parceiro)</span>
+                        <div>
+                            <input type="text" id="contratado_nome" placeholder="Razão Social ou Nome Completo" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 transition-all">
+                        </div>
+                        <div>
+                            <input type="text" id="contratado_documento" placeholder="Apenas números do CPF ou CNPJ" required maxlength="14" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 transition-all">
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-100 my-2">
+
+                    <!-- Escopo e Valores -->
+                    <div class="space-y-3">
+                        <span class="block text-xs font-bold text-blue-600 uppercase tracking-wider">3. Objeto & Condições</span>
+                        <div>
+                            <label class="block text-xs text-slate-500 mb-1">Descrição do Escopo (Objeto)</label>
+                            <textarea id="objeto" rows="3" placeholder="Ex: Criação de um site corporativo com 5 páginas, incluindo otimização SEO e entrega em 30 dias." required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 transition-all resize-none"></textarea>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">3. Condições Financeiras</label>
+                            
+                            <div>
+                                <label class="block text-xs text-slate-500 mb-1">Valor Total do Contrato</label>
+                                <input type="text" id="pagamento_valor" placeholder="Ex: R$ 5.000,00" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 transition-all">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-xs text-slate-500 mb-1">Forma / Meio de Pagamento</label>
+                                <select id="pagamento_forma" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-800 text-sm focus:outline-none focus:border-blue-500 transition-all">
+                                    <option value="PIX">PIX</option>
+                                    <option value="Transferência Bancária (TED/DOC)">Transferência Bancária (TED/DOC)</option>
+                                    <option value="Boleto Bancário">Boleto Bancário</option>
+                                    <option value="Cartão de Crédito">Cartão de Crédito</option>
+                                    <option value="Permuta de Serviços">Permuta de Serviços</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs text-slate-500 mb-1">Condições de Prazo / Parcelamento</label>
+                                <textarea id="pagamento_prazo" rows="2" placeholder="Ex: À vista na assinatura do contrato OU 50% de sinal e 50% na entrega final." required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 transition-all resize-none"></textarea>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-500 mb-1">Cláusulas Extras / Observações (Opcional)</label>
+                            <textarea id="clausulas_extras" rows="2" placeholder="Ex: Multa de 10% por atraso. Limite de 3 revisões de layout." class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 transition-all resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Botão de Ação -->
+                    <button type="submit" id="btnSubmit" class="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Redigir Contrato com IA</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Coluna Direita: Preview do Contrato -->
+            <section class="lg:col-span-7 flex flex-col min-h-[600px]">
+                <!-- Barra de Ações do Preview -->
+                <div class="bg-white border border-slate-200 border-b-0 rounded-t-2xl p-4 flex items-center justify-between shadow-xs">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="eye" class="w-4 h-4 text-slate-400"></i>
+                        <span class="text-sm font-semibold text-slate-700">Visualização do Documento</span>
+                    </div>
+                    <button id="btnPrint" disabled class="disabled:opacity-40 disabled:cursor-not-allowed bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs py-1.5 px-3 rounded-md transition-all flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                        Imprimir / PDF
+                    </button>
+                </div>
+
+                <!-- Corpo da Folha de Contrato (Estilo Papel A4) -->
+                <div id="documentPaper" class="bg-white border border-slate-200 rounded-b-2xl p-8 flex-1 shadow-xs relative overflow-y-auto max-h-[720px]">
+                    
+                    <!-- Estado Inicial (Vazio) -->
+                    <div id="placeholderState" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-white rounded-b-2xl">
+                        <div class="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 mb-3 border border-slate-100">
+                            <i data-lucide="file-text" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-sm font-medium text-slate-900">Nenhum documento gerado</h3>
+                        <p class="text-xs text-slate-400 max-w-xs mt-1">Preencha as especificações à esquerda e clique em "Redigir Contrato" para visualizar a minuta jurídica.</p>
+                    </div>
+
+                    <!-- Estado de Carregamento (Loading) -->
+                    <div id="loadingState" class="hidden absolute inset-0 bg-white/90 backdrop-blur-xs flex-col items-center justify-center text-center z-10 rounded-b-2xl display-flex">
+                        <div class="w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin mb-4"></div>
+                        <h3 class="text-sm font-medium text-slate-900">Analisando diretrizes e redigindo...</h3>
+                        <p class="text-xs text-slate-400">Nossa IA jurídica está estruturando as cláusulas de proteção conforme as normas civis vigentes.</p>
+                    </div>
+
+                    <!-- Conteúdo Dinâmico do Contrato (Impressão amigável) -->
+                    <div id="contractContent" class="hidden space-y-6 text-slate-800 text-sm leading-relaxed whitespace-pre-line text-justify">
+                        <h1 id="docTitulo" class="text-center font-bold text-base text-slate-900 uppercase tracking-wide border-b pb-4 border-slate-200"></h1>
+                        
+                        <div>
+                            <h2 class="font-bold text-slate-900 mb-1 text-xs uppercase tracking-wider text-blue-600">Preâmbulo</h2>
+                            <p id="docPreambulo" class="text-slate-700 font-serif"></p>
+                        </div>
+
+                        <div>
+                            <h2 class="font-bold text-slate-900 mb-1 text-xs uppercase tracking-wider text-blue-600">Objeto do Contrato</h2>
+                            <p id="docObjeto" class="text-slate-700 font-serif"></p>
+                        </div>
+
+                        <div>
+                            <h2 class="font-bold text-slate-900 mb-1 text-xs uppercase tracking-wider text-blue-600">Valores e Condições de Pagamento</h2>
+                            <p id="docPagamento" class="text-slate-700 font-serif"></p>
+                        </div>
+
+                        <div>
+                            <h2 class="font-bold text-slate-900 mb-2 text-xs uppercase tracking-wider text-blue-600">Cláusulas Adicionais e Rescisórias</h2>
+                            <ul id="docClausulas" class="list-disc pl-5 space-y-2 text-slate-700 font-serif"></ul>
+                        </div>
+
+                        <div class="pt-2">
+                            <h2 class="font-bold text-slate-900 mb-1 text-xs uppercase tracking-wider text-blue-600">Do Foro</h2>
+                            <p id="docForo" class="text-slate-700 font-serif"></p>
+                        </div>
+
+                        <!-- Linhas de Assinatura -->
+                        <div class="grid grid-cols-2 gap-12 pt-12 text-center text-xs text-slate-600">
+                            <div class="border-t border-slate-400 pt-2 mt-4">
+                                <p class="font-bold id-name-contratante">CONTRATANTE</p>
+                            </div>
+                            <div class="border-t border-slate-400 pt-2 mt-4">
+                                <p class="font-bold id-name-contratado">CONTRATADO</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Regras CSS de Impressão nativas do Tailwind aplicadas programaticamente -->
+    <style>
+        @media print {
+            body * { visibility: hidden; }
+            #documentPaper, #documentPaper * { visibility: visible; }
+            #documentPaper {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                max-height: none !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+
+    <!-- Script de Integração e Comportamento -->
+    <script>
+        // Inicializa os ícones da biblioteca Lucide
+        lucide.createIcons();
+
+        const form = document.getElementById('contractForm');
+        const placeholderState = document.getElementById('placeholderState');
+        const loadingState = document.getElementById('loadingState');
+        const contractContent = document.getElementById('contractContent');
+        const btnPrint = document.getElementById('btnPrint');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Ativa o estado visual de carregamento
+            loadingState.classList.remove('hidden');
+            placeholderState.classList.add('hidden');
+            contractContent.classList.add('hidden');
+            btnPrint.disabled = true;
+
+            // Coleta os valores do formulário
+            const payload = {
+                tipo_contrato: document.getElementById('tipo_contrato').value,
+                contratante_nome: document.getElementById('contratante_nome').value,
+                contratante_documento: document.getElementById('contratante_documento').value,
+                contratado_nome: document.getElementById('contratado_nome').value,
+                contratado_documento: document.getElementById('contratado_documento').value,
+                objeto: document.getElementById('objeto').value,
+                clausulas_extras: document.getElementById('clausulas_extras').value,
+                
+                // Os 3 novos campos aqui:
+                pagamento_valor: document.getElementById('pagamento_valor').value,
+                pagamento_forma: document.getElementById('pagamento_forma').value,
+                pagamento_prazo: document.getElementById('pagamento_prazo').value
+            };
+
+            try {
+                // Executa a requisição HTTP POST para o seu backend Flask
+                const response = await fetch('https://projetoai-backend.vercel.app/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.status === 'success') {
+                    const dados = result.dados_contrato;
+
+                    // Alimenta os elementos HTML com o retorno estruturado do JSON da IA
+                    document.getElementById('docTitulo').innerText = dados.titulo;
+                    document.getElementById('docPreambulo').innerText = dados.preambulo;
+                    document.getElementById('docObjeto').innerText = dados.objeto;
+                    document.getElementById('docPagamento').innerText = dados.valores_pagamento;
+                    document.getElementById('docForo').innerText = dados.foro;
+
+                    // Atualiza os nomes no campo de assinatura
+                    document.querySelector('.id-name-contratante').innerText = payload.contratante_nome.toUpperCase();
+                    document.querySelector('.id-name-contratado').innerText = payload.contratado_nome.toUpperCase();
+
+                    // Renderiza a lista de cláusulas extras
+                    const clausulasContainer = document.getElementById('docClausulas');
+                    clausulasContainer.innerHTML = '';
+                    dados.clausulas_extras.forEach(clausula => {
+                        const li = document.createElement('li');
+                        li.className = 'text-slate-700 font-serif';
+                        li.innerText = clausula;
+                        clausulasContainer.appendChild(li);
+                    });
+
+                    // Transiciona a interface para exibir o documento pronto
+                    contractContent.classList.remove('hidden');
+                    btnPrint.disabled = false;
+                } else {
+                    alert('Erro da API: ' + (result.message || 'Falha ao processar minuta.'));
+                    placeholderState.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error(error);
+                alert('Não foi possível conectar ao servidor Flask. Certifique-se de que ele está rodando em http://127.0.0.1:5000');
+                placeholderState.classList.remove('hidden');
+            } finally {
+                loadingState.classList.add('hidden');
+            }
+        });
+
+        // Ação nativa de Impressão / Salvar como PDF
+        btnPrint.addEventListener('click', () => {
+            window.print();
+        });
+    </script>
+</body>
+</html>
